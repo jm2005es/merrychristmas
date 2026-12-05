@@ -1,0 +1,476 @@
+:root {
+    color-scheme: dark;
+    --gold: #efd09a;
+    --cream: #fff1da;
+    --wine: #802a47;
+    --muted: #d8bdc4
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: #100a12;
+    color: var(--cream);
+    font-family: Georgia, 'Times New Roman', serif
+}
+
+body {
+    overflow-x: hidden
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+button:focus-visible {
+    outline: 2px solid #fff0bc;
+    outline-offset: 5px
+}
+
+[hidden] {
+    display: none !important
+}
+
+#scene,
+.vignette {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none
+}
+
+#scene {
+    display: block
+}
+
+.vignette {
+    background: radial-gradient(ellipse at 50% 55%, transparent 48%, #08050b85 100%)
+}
+
+main {
+    position: relative;
+    min-height: 100svh
+}
+
+.screen {
+    position: relative;
+    min-height: 100svh
+}
+
+.welcome {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 28px
+}
+
+.welcome-inner {
+    max-width: 620px;
+    margin-top: -4vh;
+    animation: arrive 1.8s ease both
+}
+
+.tiny-star {
+    font-size: 56px;
+    color: #ffdf9d;
+    text-shadow: 0 0 35px #f6bb64;
+    margin-bottom: 12px;
+    animation: breathe 3s infinite
+}
+
+.kicker {
+    font: 500 10px/1.6 system-ui, sans-serif;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 16px
+}
+
+.welcome h1,
+.heading h1 {
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    margin: 0;
+    text-wrap: balance;
+    text-shadow: 0 4px 36px #050308
+}
+
+.welcome h1 {
+    font-size: clamp(44px, 7.7vw, 88px)
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: clamp(16px, 2.2vw, 20px);
+    font-style: italic;
+    line-height: 1.65;
+    margin: 18px auto 0;
+    max-width: 470px;
+    text-wrap: balance
+}
+
+.gold-button {
+    margin-top: 32px;
+    border: 1px solid #e9bd78a0;
+    border-radius: 99px;
+    padding: 16px 27px;
+    background: linear-gradient(120deg, #79334a, #3f1c31);
+    color: #ffe6bd;
+    box-shadow: 0 0 36px #9e3c4544;
+    transition: transform .25s, box-shadow .25s
+}
+
+.gold-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 42px #d5955355
+}
+
+.gold-button span {
+    margin-left: 12px
+}
+
+.bottom-note {
+    position: absolute;
+    bottom: 26px;
+    font-size: 13px;
+    font-style: italic;
+    color: #cbb3b1
+}
+
+.journey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100svh;
+    padding: clamp(20px, 4vh, 42px) 16px 20px;
+    text-align: center
+}
+
+.heading {
+    animation: arrive 1.8s both;
+    z-index: 1
+}
+
+.heading .kicker {
+    margin-bottom: 7px
+}
+
+.heading h1 {
+    font-size: clamp(46px, 7vw, 84px)
+}
+
+.heading .subtitle {
+    font-size: clamp(13px, 1.7vw, 17px);
+    margin-top: 7px
+}
+
+.scene-space {
+    flex: 1;
+    min-height: 260px;
+    width: 100%;
+    pointer-events: none
+}
+
+.ending {
+    z-index: 1;
+    animation: arrive 1.5s both;
+    margin-top: 0
+}
+
+.whisper {
+    color: #f1d3c0;
+    font-style: italic;
+    font-size: 15px;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px #100710
+}
+
+.envelope-button {
+    border: 0;
+    background: none;
+    color: var(--gold);
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    margin: auto;
+    padding: 0 18px 3px;
+    transition: transform .3s
+}
+
+.envelope-button:hover {
+    transform: translateY(-5px)
+}
+
+.envelope {
+    width: 100px;
+    height: 62px;
+    position: relative;
+    display: block;
+    background: linear-gradient(135deg, #f9e7c6, #cba478);
+    border: 1px solid #ffdfab;
+    border-radius: 5px;
+    box-shadow: 0 6px 28px #080308, 0 0 27px #e4b5753d;
+    animation: float 4s ease-in-out infinite;
+    overflow: hidden
+}
+
+.envelope:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(35deg, transparent 49%, #a37d55 50%, transparent 51%) left/50% 100% no-repeat, linear-gradient(-35deg, transparent 49%, #a37d55 50%, transparent 51%) right/50% 100% no-repeat
+}
+
+.fold {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#fff2d7, #d5ae7f);
+    clip-path: polygon(0 0, 100% 0, 50% 68%)
+}
+
+.wax {
+    position: absolute;
+    top: 25px;
+    left: 39px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #b9566c, #681b35);
+    color: #ffdb9e;
+    box-shadow: 0 2px 4px #6d382b;
+    font-size: 15px
+}
+
+.envelope-label {
+    font: 11px system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase
+}
+
+.utility {
+    position: fixed;
+    z-index: 3;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    gap: 8px;
+    opacity: .43;
+    transition: opacity .25s
+}
+
+.utility:hover,
+.utility:focus-within {
+    opacity: 1
+}
+
+.utility button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e8c39455;
+    background: #160d19a8;
+    border-radius: 50%;
+    color: #eace9c;
+    font-size: 18px
+}
+
+.utility button[aria-pressed=true] {
+    color: #9e8894;
+    text-decoration: line-through
+}
+
+dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(92vw, 540px);
+    width: 100%;
+    max-height: 90svh;
+    overflow: auto;
+    color: #4d2d37;
+    box-shadow: 0 20px 100px #050308a0;
+    border-radius: 6px
+}
+
+dialog::backdrop {
+    background: #09060c99;
+    backdrop-filter: blur(6px)
+}
+
+dialog[open] {
+    animation: unfold .75s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.paper {
+    background: radial-gradient(ellipse at top, #fff6e4, #eedbc2);
+    padding: 32px clamp(24px, 6vw, 52px);
+    position: relative;
+    text-align: center;
+    border: double 5px #bd986c
+}
+
+.paper-ornament {
+    color: #a47b49;
+    font-size: 28px
+}
+
+.paper-kicker {
+    font: 11px system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: #8e5c60
+}
+
+.paper h2 {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 12px 0
+}
+
+.paper-rule {
+    width: 55px;
+    height: 1px;
+    background: #ac8053;
+    margin: 20px auto
+}
+
+.paper #message {
+    white-space: pre-line;
+    line-height: 1.65;
+    font-size: clamp(15px, 2vw, 18px)
+}
+
+.signature {
+    font-style: italic;
+    color: #923b52;
+    margin: 22px 0 3px
+}
+
+.sender {
+    margin: 0 0 12px;
+    font-size: 22px
+}
+
+.close {
+    position: absolute;
+    right: 9px;
+    top: 6px;
+    border: 0;
+    background: none;
+    color: #744b4f;
+    font-size: 27px
+}
+
+.leaving {
+    animation: leave .7s both !important;
+    pointer-events: none
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0)
+    }
+}
+
+@keyframes leave {
+    to {
+        opacity: 0;
+        transform: scale(1.035);
+        filter: blur(7px)
+    }
+}
+
+@keyframes breathe {
+    50% {
+        opacity: .65;
+        transform: scale(.9)
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-4px)
+    }
+}
+
+@keyframes unfold {
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(.7) rotateX(-20deg)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media(max-width:560px) {
+    .journey {
+        padding-top: 23px;
+        padding-bottom: 55px
+    }
+
+    .heading h1 {
+        font-size: 48px
+    }
+
+    .heading .subtitle {
+        max-width: 270px
+    }
+
+    .utility {
+        bottom: 8px;
+        right: 9px
+    }
+
+    .bottom-note {
+        bottom: 18px
+    }
+
+    .whisper {
+        font-size: 13px
+    }
+
+    .envelope {
+        width: 88px;
+        height: 54px
+    }
+
+    .wax {
+        left: 33px;
+        top: 21px
+    }
+
+    .scene-space {
+        min-height: 230px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+    }
+}
